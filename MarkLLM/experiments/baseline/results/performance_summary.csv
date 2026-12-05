@@ -1,0 +1,4 @@
+Algorithm,TP,FN,FP,TN,Detection_Rate_Percent,False_Positive_Rate_Percent,Accuracy_Percent,Avg_Watermarked_Generation_Seconds,Avg_Detection_Seconds
+KGW,44,16,0,60,73.33,0.0,86.67,32.453,0.097
+Unigram,52,8,0,60,86.67,0.0,93.33,32.625,0.006
+TextSeal,59,1,1,59,98.33,1.67,98.33,33.649,3.325

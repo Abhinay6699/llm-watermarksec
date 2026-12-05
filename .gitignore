@@ -46,3 +46,6 @@ MarkLLM/dataset/c4-train/
 *.log
 .pytest_cache/
 .ipynb_checkpoints/
+
+# Local Python environment
+.venv_new/
