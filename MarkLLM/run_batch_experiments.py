@@ -24,7 +24,7 @@ ALGORITHMS = ["KGW", "Unigram", "TextSeal"]
 DATASET_PATH = "experiments/baseline/dataset/samples.jsonl"
 
 DEFAULT_OUTPUT_PATH = (
-    "experiments/baseline/results/batch_results.csv"
+    "experiments/baseline/results/official_text_preserving_baseline.csv"
 )
 
 BASE_SEED = 42
@@ -264,7 +264,8 @@ def main():
         )
 
     manifest = {
-        "experiment_name": "watermark_baseline_batch_experiment",
+        "experiment_name": "watermark_text_preserving_baseline_experiment",
+
         "start_time_utc": datetime.now(
             timezone.utc
         ).isoformat(),
@@ -323,6 +324,32 @@ def main():
         "output_csv": output_path,
         "manifest_file": manifest_path,
 
+        "experiment_role": (
+            "Official text-preserving baseline for manipulation attacks."
+        ),
+
+        "text_preservation": {
+            "enabled": True,
+            "columns": [
+                "prompt_text",
+                "watermarked_text",
+                "unwatermarked_text"
+            ],
+            "encoding": "UTF-8",
+            "format": "CSV",
+            "shared_unwatermarked_text_repeated_per_algorithm_row": True
+        },
+
+        "control_generation_methodology": (
+            "One unwatermarked text is generated per input sample "
+            "using the shared BaseWatermark generation method. "
+            "The same unwatermarked text is evaluated by every "
+            "loaded algorithm detector for that sample. Each "
+            "algorithm generates its own watermarked text. This "
+            "is a shared negative-control design, not independent "
+            "unwatermarked generation for each algorithm."
+        ),
+
         "reproducibility_note": (
             "Seeds are reset before each generation. "
             "Exact generated text may still vary across "
@@ -349,6 +376,12 @@ def main():
         "sample_id",
         "dataset",
         "algorithm",
+
+        # Preserve original and generated text.
+        "prompt_text",
+        "watermarked_text",
+        "unwatermarked_text",
+
         "prompt_token_count",
 
         "unwatermarked_generation_seed",
@@ -392,7 +425,7 @@ def main():
         )
 
         # Generate one common unwatermarked text per sample.
-        # All three detectors receive this identical negative text.
+        # All loaded detectors receive this identical negative text.
 
         unwatermarked_text = None
         unwatermarked_generation_time = None
@@ -444,6 +477,16 @@ def main():
                 "sample_id": sample["sample_id"],
                 "dataset": sample["dataset"],
                 "algorithm": algorithm,
+
+                "prompt_text": prompt,
+                "watermarked_text": "",
+
+                "unwatermarked_text": (
+                    unwatermarked_text
+                    if unwatermarked_text is not None
+                    else ""
+                ),
+
                 "prompt_token_count": sample["prompt_token_count"],
 
                 "unwatermarked_generation_seed": unwatermarked_seed,
@@ -495,6 +538,9 @@ def main():
                 )
 
                 row["watermarked_generation_status"] = "success"
+
+                # Preserve actual generated watermarked text.
+                row["watermarked_text"] = watermarked_text
 
                 print("Watermarked generation completed.")
 
