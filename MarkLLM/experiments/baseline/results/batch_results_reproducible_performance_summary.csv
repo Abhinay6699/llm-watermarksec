@@ -1,0 +1,4 @@
+Algorithm,TP,FN,FP,TN,Missing_Watermarked,Failed_Watermarked,Missing_Unwatermarked,Failed_Unwatermarked,Valid_Watermarked_Results,Valid_Unwatermarked_Results,Detection_Rate_Percent,False_Positive_Rate_Percent,Accuracy_Percent,Avg_Watermarked_Generation_Seconds,Avg_Detection_Seconds
+KGW,49,11,0,60,0,0,0,0,60,60,81.67,0.0,90.83,86.093,0.132
+Unigram,53,7,0,60,0,0,0,0,60,60,88.33,0.0,94.17,35.834,0.012
+TextSeal,59,1,0,60,0,0,0,0,60,60,98.33,0.0,99.17,63.836,3.684
