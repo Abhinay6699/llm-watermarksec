@@ -1,0 +1,65 @@
+{
+    "experiment_name": "watermark_baseline_batch_experiment",
+    "start_time_utc": "2026-12-06T08:26:30.804064+00:00",
+    "status": "completed",
+    "base_seed": 42,
+    "seed_strategy": "Unwatermarked generation uses BASE_SEED + sample_index * 1000. Watermarked generation uses BASE_SEED + sample_index * 1000 + algorithm_index.",
+    "dataset": {
+        "path": "experiments/baseline/dataset/samples.jsonl",
+        "sha256": "769d7ce1ec1c59c05ee7533234ed351846d422c642a1347f44efaabf06276642",
+        "selected_sample_count": 2,
+        "sample_ids": [
+            "c4_0",
+            "c4_1"
+        ]
+    },
+    "model": {
+        "requested_model": "facebook/opt-1.3b",
+        "actual_model": "facebook/opt-1.3b",
+        "tokenizer": "facebook/opt-1.3b",
+        "model_vocab_size": 50272,
+        "tokenizer_length": 50265
+    },
+    "environment": {
+        "python": "3.12.10",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "pytorch": "2.15.0+cpu",
+        "transformers": "4.57.6",
+        "pandas": "3.1.2",
+        "numpy": "2.5.5",
+        "device": "cpu",
+        "cuda_available": false,
+        "cuda_version": null
+    },
+    "generation_settings": {
+        "max_new_tokens": 100,
+        "min_new_tokens": 100,
+        "do_sample": true,
+        "no_repeat_ngram_size": 4
+    },
+    "algorithms_requested": [
+        "KGW",
+        "Unigram",
+        "TextSeal"
+    ],
+    "algorithms_loaded": [
+        "KGW",
+        "Unigram",
+        "TextSeal"
+    ],
+    "algorithm_load_errors": {},
+    "algorithm_config_sha256": {
+        "KGW": "5b60cee1622cac6c49501e8bbf2eabbda242db4df0dcb99ce366f044a358750b",
+        "Unigram": "39b8c1d0a92c53747088d45cd6d5f533b5fdacdb0066cc219655a54c611f884a",
+        "TextSeal": "0ac2e26a5264ed6b994de2f6329d5ba9f4bc50c6497bf2c221f46635f54b4974"
+    },
+    "output_csv": "C:\\Users\\Hi\\OneDrive\\Desktop\\llm-watermarksec-1\\MarkLLM\\experiments\\baseline\\results\\pilot_reproducibility.csv",
+    "manifest_file": "C:\\Users\\Hi\\OneDrive\\Desktop\\llm-watermarksec-1\\MarkLLM\\experiments\\baseline\\results\\pilot_reproducibility_manifest.json",
+    "reproducibility_note": "Seeds are reset before each generation. Exact generated text may still vary across hardware, library versions and model implementations.",
+    "end_time_utc": "2026-12-06T08:32:03.276420+00:00",
+    "total_result_rows": 6,
+    "completed_rows": 6,
+    "failed_or_incomplete_rows": 0,
+    "output_csv_sha256": "153196027ed1819617e661471de918b8395cd2f2ead0fe9864494a284cd09219",
+    "script_sha256": "817b2be12c3bc0902a2d1298c329c404f04ba660e2b951c1228ab53bff6c95eb"
+}
