@@ -7,6 +7,12 @@ import transformers
 import time
 import json
 import logging
+import random
+import numpy as np
+
+random.seed(42)
+np.random.seed(42)
+torch.manual_seed(42)
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("smoke_test")
@@ -101,15 +107,15 @@ def main():
         tokenizer = AutoTokenizer.from_pretrained(model_name)
         
     transformers_config = TransformersConfig(
-        model=model,
-        tokenizer=tokenizer,
-        vocab_size=50272,
-        device=device,
-        max_new_tokens=50,
-        min_length=10,
-        do_sample=True,
-        no_repeat_ngram_size=4
-    )
+    model=model,
+    tokenizer=tokenizer,
+    vocab_size=50272,
+    device=device,
+    max_new_tokens=100,
+    min_new_tokens=100,
+    do_sample=True,
+    no_repeat_ngram_size=4
+)
     
     test_watermark('KGW', transformers_config)
     test_watermark('Unigram', transformers_config)
